@@ -6,8 +6,16 @@ const URL_BASE='https://aazrmqtmocgcdoclofnq.supabase.co';
 const KEY='sb_publishable_QQ4oHZfwqoLnb4W0uJMpIw_X-lWLLup';
 const SITE='0x4AAAAAAGb-uypvZ1WuoRiZ';
 const $=id=>document.getElementById(id);const form=$('booking');let selected=null, token='', widget=null, generation=0, busy=false, booked=false;
-const headers={'apikey':KEY,'Content-Type':'application/json'};
+const headers={'apikey':KEY,'Content-Type':'application/json'};  
 const restaurant=()=>form.elements.restaurant.value;
+
+const preferredRestaurant =
+  new URLSearchParams(window.location.search).get('restaurant');
+
+if (['frog-and-monkey', 'funky-monkey'].includes(preferredRestaurant)) {
+  form.elements.restaurant.value = preferredRestaurant;
+}
+
 const localDate=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 $('date').min=localDate(new Date());$('date').value=$('date').min;$('date').max=localDate(new Date(Date.now()+90*86400000));
 function sync(){ $('submit').disabled=busy||booked||!selected||!token; }
